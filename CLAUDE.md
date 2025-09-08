@@ -12,7 +12,7 @@ This is a **PRP (Product Requirement Prompt) Framework** repository, not a tradi
 
 - **pre-configured Claude Code commands** in `.claude/commands/`
 - Commands organized by function:
-  - `PRPs/` - PRP creation and execution workflows
+  - `prp-commands/` - PRP creation and execution workflows
   - `development/` - Core development utilities (prime-core, onboarding, debug)
   - `code-quality/` - Review and refactoring commands
   - `rapid-development/experimental/` - Parallel PRP creation and hackathon tools
@@ -20,13 +20,13 @@ This is a **PRP (Product Requirement Prompt) Framework** repository, not a tradi
 
 ### Template-Based Methodology
 
-- **PRP Templates** in `PRPs/templates/` follow structured format with validation loops
+- **PRP Templates** in `project-context/prp-framework/templates/` follow structured format with validation loops
 - **Context-Rich Approach**: Every PRP must include comprehensive documentation, examples, and gotchas
 - **Validation-First Design**: Each PRP contains executable validation gates (syntax, tests, integration)
 
 ### AI Documentation Curation
 
-- `PRPs/ai_docs/` contains curated Claude Code documentation for context injection
+- `project-context/prp-framework/ai_docs/` contains curated Claude Code documentation for context injection
 - `claude_md_files/` provides framework-specific CLAUDE.md examples
 
 ## Development Commands
@@ -35,13 +35,13 @@ This is a **PRP (Product Requirement Prompt) Framework** repository, not a tradi
 
 ```bash
 # Interactive mode (recommended for development)
-uv run PRPs/scripts/prp_runner.py --prp [prp-name] --interactive
+uv run project-context/prp-framework/scripts/prp_runner.py --prp [prp-name] --interactive
 
 # Headless mode (for CI/CD)
-uv run PRPs/scripts/prp_runner.py --prp [prp-name] --output-format json
+uv run project-context/prp-framework/scripts/prp_runner.py --prp [prp-name] --output-format json
 
 # Streaming JSON (for real-time monitoring)
-uv run PRPs/scripts/prp_runner.py --prp [prp-name] --output-format stream-json
+uv run project-context/prp-framework/scripts/prp_runner.py --prp [prp-name] --output-format stream-json
 ```
 
 ### Key Claude Commands
@@ -124,15 +124,19 @@ curl -X POST http://localhost:8000/endpoint -H "Content-Type: application/json" 
 ```
 PRPs-agentic-eng/
 .claude/
-  commands/           # 28+ Claude Code commands
-  settings.local.json # Tool permissions
-PRPs/
-  templates/          # PRP templates with validation
-  scripts/           # PRP runner and utilities
-  ai_docs/           # Curated Claude Code documentation
-   *.md               # Active and example PRPs
- claude_md_files/        # Framework-specific CLAUDE.md examples
- pyproject.toml         # Python package configuration
+  commands/                    # 28+ Claude Code commands
+  settings.local.json         # Tool permissions
+project-context/
+  prps/                      # User-created PRPs (TRACKED in git)
+  prp-framework/             # Framework components (GITIGNORED)
+    templates/               # PRP templates with validation
+    scripts/                 # PRP runner and utilities
+    ai_docs/                 # Curated Claude Code documentation
+  example-prps/              # Example PRPs (GITIGNORED)
+  validation/                # Validation patterns (GITIGNORED)
+  examples/                  # Code examples (GITIGNORED)
+claud e_md_files/            # Framework-specific CLAUDE.md examples
+pyproject.toml              # Python package configuration
 ```
 
 Remember: This framework is about **one-pass implementation success through comprehensive context and validation**. Every PRP should contain the exact context for an AI agent to successfully implement working code in a single pass.

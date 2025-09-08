@@ -27,7 +27,7 @@ Generate a comprehensive task list for focused changes with validation.
 ## PRP Generation
 
 **READ**
-Using TASK_PRP/PRPs/prp_task.md format:
+Using TASK_PRP/project-context/prps/prp_task.md format:
 
 ### Context Section
 
@@ -92,7 +92,7 @@ ACTION path/to/file:
 
 ## Output
 
-Save as: `TASK_PRP/PRPs/{task-name}.md`
+Save as: `TASK_PRP/project-context/prps/{task-name}.md`
 
 ## Quality Checklist
 

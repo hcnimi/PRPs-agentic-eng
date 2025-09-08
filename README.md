@@ -1,3 +1,22 @@
+# PRP Framework - Enhanced for Production AI Engineering
+
+> **Enhanced Version**: This repository builds on [Rasmus Widing (@Wirasm)](https://github.com/Wirasm)'s PRP methodology with production-ready enhancements including specialized workflows, expanded templates, and comprehensive Claude Code integration.
+
+## What is PRP?
+
+**Product Requirement Prompt (PRP)** = PRD + curated codebase intelligence + agent runbook
+
+A PRP supplies an AI coding agent with everything needed to deliver production-ready code on the first pass—no more, no less.
+
+### Core Innovation
+
+Traditional PRDs clarify **what** and **why**, but avoid **how**. PRPs add three AI-critical layers:
+- **Context**: Precise file paths, library versions, code examples
+- **Implementation Blueprint**: Explicit build strategy with architectural patterns
+- **Validation Gates**: Executable tests, lints, and quality checks
+
+---
+
 # PRP (Product Requirement prompts)
 
 - A collection of prompts i use in my every day work
@@ -62,29 +81,38 @@ Precise file paths and content, library versions and library context, code snipp
 
 ## Getting Started
 
-### Option 1: Copy Resources to Your Existing Project
+### Option 1: Clone and Customize
 
-1. **Copy the Claude commands** to your project:
-
+1. **Clone this repository**:
    ```bash
-   # From your project root
-   cp -r /path/to/PRPs-agentic-eng/.claude/commands .claude/
+   git clone https://github.com/your-username/PRPs-agentic-eng.git
+   cd PRPs-agentic-eng
    ```
 
-2. **Copy the PRP templates and runner**:
-
+2. **Copy to your project** (recommended structure):
    ```bash
-   cp -r /path/to/PRPs-agentic-eng/PRPs/templates PRPs/
-   cp -r /path/to/PRPs-agentic-eng/PRPs/scripts PRPs/
-   cp /path/to/PRPs-agentic-eng/PRPs/README.md PRPs/
+   # Copy Claude commands
+   cp -r .claude/commands /path/to/your/project/.claude/
+   
+   # Copy PRP framework
+   cp -r PRPs /path/to/your/project/
+   
+   # Copy examples and validation patterns
+   cp -r examples /path/to/your/project/
+   cp -r validation /path/to/your/project/
+   
+   # Copy project template files
+   cp CLAUDE.md /path/to/your/project/
    ```
 
-3. **Copy AI documentation** (optional but recommended):
+3. **Initialize Python environment** (if Python project):
    ```bash
-   cp -r /path/to/PRPs-agentic-eng/PRPs/ai_docs PRPs/
+   cd /path/to/your/project
+   uv venv
+   uv sync
    ```
 
-### Option 2: Clone and Start a New Project
+### Option 2: Start New Project from Template
 
 1. **Clone this repository**:
 
@@ -111,29 +139,46 @@ Precise file paths and content, library versions and library context, code snipp
 
 ## Using Claude Commands
 
-The `.claude/commands/` directory contains 12 pre-configured commands that appear as slash commands in Claude Code.
+The `.claude/commands/` directory contains 25+ organized commands that appear as slash commands in Claude Code.
 
-### Available Commands
+### Available Commands by Category
 
-1. **PRP Creation & Execution**:
-   - `/create-base-prp` - Generate comprehensive PRPs with research
-   - `/execute-base-prp` - Execute PRPs against codebase
-   - `/planning-create` - Create planning documents with diagrams
-   - `/spec-create-adv` - Advanced specification creation
-   - `/spec-execute` - Execute specifications
+#### 🎯 PRP Commands (`prp-commands/`)
+- `/prp-base-create` - Generate comprehensive PRPs with research
+- `/prp-base-execute` - Execute PRPs against codebase  
+- `/prp-planning-create` - Create planning documents with diagrams
+- `/prp-spec-create` - Advanced specification creation
+- `/prp-spec-execute` - Execute specifications
+- `/prp-story-create` - Story-driven PRP workflow
+- `/prp-task-create` - Task-oriented PRP creation
+- `/prp-task-execute` - Execute task PRPs
+- `/prp-poc-create-parallel` - Parallel POC creation
+- `/task-list-init` - Initialize task management
 
-2. **Code Review & Refactoring**:
-   - `/review-general` - General code review
-   - `/review-staged-unstaged` - Review git changes
-   - `/refactor-simple` - Simple refactoring tasks
+#### 🔧 Development (`development/`)
+- `/prime-core` - Prime Claude with project context
+- `/onboarding` - Onboarding process for new team members
+- `/debug-RCA` - Root cause analysis debugging
+- `/smart-commit` - Intelligent commit creation
+- `/create-pr` - Create pull requests
+- `/new-dev-branch` - Create development branches
 
-3. **Git & GitHub**:
-   - `/create-pr` - Create pull requests
+#### 📊 Code Quality (`code-quality/`)
+- `/review-general` - General code review
+- `/review-staged-unstaged` - Review git changes using PRP methodology
+- `/refactor-simple` - Simple refactoring tasks
 
-4. **Utilities**:
-   - `/prime-core` - Prime Claude with project context
-   - `/onboarding` - Onboarding process for new team members
-   - `/debug` - Debugging workflow
+#### 🚀 Rapid Development (`rapid-development/`)
+- `/experimental` - Experimental development patterns
+
+#### ⚡ Git Operations (`git-operations/`)
+- `/conflict-resolution` - Smart conflict resolution
+- `/branch-management` - Advanced branch operations
+
+#### 📘 TypeScript Specific (`typescript/`)
+- `/TS-review-general` - TypeScript code review
+- `/TS-create-base-prp` - TypeScript PRP creation
+- `/TS-execute-base-prp` - Execute TypeScript PRPs
 
 ### How to Use Commands
 
@@ -148,28 +193,38 @@ The `.claude/commands/` directory contains 12 pre-configured commands that appea
 
 ### Creating a PRP
 
-1. **Use the template** as a starting point:
-
+1. **Use appropriate template** from `PRPs/templates/`:
    ```bash
+   # Base PRP template
    cp PRPs/templates/prp_base.md PRPs/my-feature.md
+   
+   # Task-oriented template  
+   cp PRPs/templates/prp_task.md PRPs/my-task.md
+   
+   # Story workflow template
+   cp PRPs/templates/prp_story_task.md PRPs/my-story.md
+   
+   # React POC template
+   cp PRPs/templates/prp_poc_react.md PRPs/my-react-poc.md
    ```
 
 2. **Fill in the sections**:
-   - Goal: What needs to be built
-   - Why: Business value and user impact
-   - Context: Documentation, code examples, gotchas
-   - Implementation Blueprint: Tasks and pseudocode
-   - Validation Loop: Executable tests
+   - **Goal**: What needs to be built
+   - **Why**: Business value and user impact  
+   - **All Needed Context**: Documentation, code examples, gotchas
+   - **Implementation Blueprint**: Tasks and pseudocode
+   - **Validation Loop**: Executable tests and quality gates
 
-3. **Or use Claude to generate one**:
+3. **Or use Claude commands**:
    ```
-   /create-base-prp implement user authentication with JWT tokens
+   /prp-base-create implement user authentication with JWT tokens
+   /prp-story-create user login flow with OAuth integration
+   /prp-task-create add rate limiting to API endpoints
    ```
 
 ### Executing a PRP
 
 1. **Using the runner script**:
-
    ```bash
    # Interactive mode (recommended for development)
    uv run PRPs/scripts/prp_runner.py --prp my-feature --interactive
@@ -177,13 +232,15 @@ The `.claude/commands/` directory contains 12 pre-configured commands that appea
    # Headless mode (for CI/CD)
    uv run PRPs/scripts/prp_runner.py --prp my-feature --output-format json
 
-   # Streaming JSON (for real-time monitoring)
+   # Streaming JSON (for real-time monitoring) 
    uv run PRPs/scripts/prp_runner.py --prp my-feature --output-format stream-json
    ```
 
 2. **Using Claude commands**:
    ```
-   /execute-base-prp PRPs/my-feature.md
+   /prp-base-execute PRPs/my-feature.md
+   /prp-task-execute PRPs/my-task.md
+   /prp-spec-execute PRPs/my-spec.md
    ```
 
 ### PRP Best Practices
@@ -260,22 +317,55 @@ curl -X POST http://localhost:8000/auth/login \
  -d '{"email": "test@example.com", "password": "testpass"}'
 ```
 
-## Project Structure Recommendations
+## Current Repository Structure
 
 ```
-your-project/
+PRPs-agentic-eng/
+|
 |-- .claude/
-|   |-- commands/          # Claude Code commands
-|   `-- settings.json      # Tool permissions
-|-- PRPs/
-|   |-- templates/         # PRP templates
-|   |-- scrips/           # PRP runner
-|   |-- ai_docs/          # Library documentation
-|   |-- completed/        # Finished PRPs
-|   `-- *.md              # Active PRPs
-|-- CLAUDE.md             # Project-specific guidelines
-|-- src/                  # Your source code
-`-- tests/                # Your tests
+|   |-- commands/                   # 25+ organized Claude Code commands
+|   |   |-- prp-commands/          # PRP creation and execution (10+ commands)
+|   |   |-- development/           # Core development utilities (6 commands)
+|   |   |-- code-quality/          # Review and refactoring (3 commands)
+|   |   |-- git-operations/        # Smart git operations (2 commands)
+|   |   |-- rapid-development/     # Experimental patterns (1 command)
+|   |   `-- typescript/            # TypeScript-specific commands (4 commands)
+|   `-- settings.local.json        # Tool permissions configuration
+|
+|-- PRPs/                          # PRP Framework Core
+|   |-- templates/                 # 7 specialized PRP templates
+|   |   |-- prp_base.md           # Comprehensive base template
+|   |   |-- prp_task.md           # Task-oriented template
+|   |   |-- prp_story_task.md     # Story workflow template
+|   |   |-- prp_poc_react.md      # React POC template
+|   |   |-- prp_base_typescript.md # TypeScript template
+|   |   |-- prp_planning.md       # Planning with diagrams
+|   |   `-- prp_spec.md           # Specification template
+|   |-- scripts/
+|   |   `-- prp_runner.py          # PRP execution engine
+|   |-- ai_docs/                   # Curated Claude Code documentation
+|   |   |-- cc_*.md               # Core Claude Code docs
+|   |   |-- getting_started.md    # Onboarding guide
+|   |   |-- subagents.md          # Specialized agent patterns
+|   |   `-- hooks.md              # Hook system documentation
+|   |-- README.md                  # PRP methodology explanation
+|   |-- STORY_WORKFLOW_GUIDE.md    # Story-driven development guide
+|   `-- example-from-workshop-*.md # Real-world examples
+|
+|-- examples/                      # Reference implementations
+|   |-- mvp-products/              # Complete product examples
+|   |-- feature-additions/         # Feature implementation patterns
+|   `-- ai-agents/                 # AI agent architectures
+|
+|-- validation/                    # Quality assurance patterns
+|   |-- linting/                   # Code quality configurations
+|   |-- pytest/                    # Testing patterns and fixtures
+|   `-- ci-cd/                     # CI/CD workflow templates
+|
+|-- claude_md_files/               # Framework-specific CLAUDE.md examples
+|-- CLAUDE.md                      # Project guidelines for Claude Code
+|-- pyproject.toml                 # Python package configuration
+`-- README.md                      # This comprehensive guide
 ```
 
 ## Setting Up CLAUDE.md
@@ -292,6 +382,35 @@ Create a `CLAUDE.md` file in your project root with:
 See the example CLAUDE.md in this repository for a comprehensive template.
 
 ## Advanced Usage
+
+### Story Workflow for Complex Features
+
+Use the new Story PRP workflow for complex, multi-step implementations:
+
+```bash
+# Create story-driven PRP
+/prp-story-create user authentication system with social login
+
+# This generates multiple coordinated tasks:
+# - Task 1: Database schema and models
+# - Task 2: OAuth integration  
+# - Task 3: Frontend login components
+# - Task 4: Security middleware
+# - Task 5: Testing and validation
+```
+
+### Parallel Development with Specialized Agents
+
+Use specialized commands for concurrent development:
+
+```bash
+# Use rapid development commands
+/prp-poc-create-parallel frontend backend
+
+# Execute multiple PRPs simultaneously
+/prp-task-execute auth-backend.md &
+/prp-task-execute auth-frontend.md &
+```
 
 ### Running Multiple Claude Sessions
 
@@ -317,6 +436,14 @@ Use the PRP runner in headless mode:
     uv run PRPs/scripts/prp_runner.py \
       --prp implement-feature \
       --output-format json > result.json
+
+# Use validation patterns
+- name: Quality Gates
+  run: |
+    # From validation/ci-cd/github-actions.yml
+    ruff check --fix
+    mypy src/
+    uv run pytest tests/ -v
 ```
 
 ### Custom Commands
@@ -337,23 +464,64 @@ Do something specific to my project.
 
 ## Resources Included
 
-### Documentation (PRPs/ai_docs/)
+### 📚 Documentation (`PRPs/ai_docs/`)
 
-- `cc_base.md` - Core Claude Code documentation
-- `cc_actions_sdk.md` - GitHub Actions and SDK integration
-- `cc_best_practices.md` - Best practices guide
-- `cc_settings.md` - Configuration and security
-- `cc_tutorials.md` - Step-by-step tutorials
+- `getting_started.md` - Claude Code quickstart guide
+- `cc_*.md` - Comprehensive Claude Code documentation suite
+- `subagents.md` - Specialized agent patterns and workflows
+- `hooks.md` - Hook system for advanced automation
+- `cc_mcp.md` - MCP (Model Context Protocol) integration
+- `cc_containers.md` - Container and deployment patterns
+- `cc_monitoring.md` - Monitoring and observability
 
-### Templates (PRPs/templates/)
+### 📝 Templates (`PRPs/templates/`)
 
-- `prp_base.md` - Comprehensive PRP template with validation
-- `prp_spec.md` - Specification template
-- `prp_planning_base.md` - Planning template with diagrams
+- `prp_base.md` - Comprehensive base PRP template with validation loops
+- `prp_task.md` - Task-oriented implementation template
+- `prp_story_task.md` - Story-driven development workflow
+- `prp_poc_react.md` - React POC rapid prototyping
+- `prp_base_typescript.md` - TypeScript-specific template
+- `prp_planning.md` - Planning template with diagram generation
+- `prp_spec.md` - Technical specification template
 
-### Example PRP
+### 🔍 Example PRPs
 
-- `example-from-workshop-mcp-crawl4ai-refactor-1.md` - Real-world refactoring example
+- `example-from-workshop-mcp-crawl4ai-refactor-1.md` - Real-world MCP refactoring
+- `pydantic-ai-prp-creation-agent-parallel.md` - Parallel AI agent creation
+
+### 🚀 Examples Library (`examples/`)
+
+#### MVP Products (`examples/mvp-products/`)
+- Complete CLI tools with argument parsing
+- Basic web applications with FastAPI
+- Simple APIs with authentication
+
+#### Feature Additions (`examples/feature-additions/`) 
+- API integrations and external service connections
+- Database additions with migrations
+- Authentication and authorization flows
+
+#### AI Agents (`examples/ai-agents/`)
+- Pydantic AI patterns and tool integration
+- Multi-agent systems and coordination
+- Context management and memory patterns
+
+### ✅ Validation Patterns (`validation/`)
+
+#### Testing (`validation/pytest/`)
+- pytest patterns, fixtures, and configurations
+- Async testing strategies
+- Mocking and test isolation techniques
+
+#### Code Quality (`validation/linting/`) 
+- ruff, black, mypy configurations optimized for AI-generated code
+- Pre-commit hooks and quality gates
+- Style guide enforcement
+
+#### CI/CD (`validation/ci-cd/`)
+- GitHub Actions workflows for PRP execution
+- Quality gates and deployment pipelines
+- Automated testing and validation patterns
 
 ## License
 

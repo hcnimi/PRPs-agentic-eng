@@ -10,3 +10,12 @@ wheels/
 .venv
 
 .env
+
+.DS_Store
+PRPs/.DS_Store
+.idea
+.claude/settings.local.json
+.serena/
+
+migrate_to_project_context.py
+

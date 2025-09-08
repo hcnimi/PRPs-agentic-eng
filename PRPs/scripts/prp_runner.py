@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, Iterator
 
-ROOT = Path(__file__).resolve().parent.parent  # project root
+ROOT = Path(__file__).resolve().parent.parent.parent.parent  # project root (script is now in project-context/prp-framework/scripts/)
 
 META_HEADER = """Ingest and understand the Product Requirement Prompt (PRP) below in detail.
 
@@ -60,7 +60,7 @@ META_HEADER = """Ingest and understand the Product Requirement Prompt (PRP) belo
     6. Test and validate each component
     7. Ensure all validation gates pass
 
-    ***When you are finished, move the completed PRP to the PRPs/completed folder***
+    ***When you are finished, move the completed PRP to the project-context/prps/completed folder***
     """
 
 
@@ -228,7 +228,7 @@ def run_model(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run a PRP with an LLM agent.")
     parser.add_argument(
-        "--prp-path", help="Relative path to PRP file eg: PRPs/feature.md"
+        "--prp-path", help="Relative path to PRP file eg: project-context/prps/feature.md"
     )
     parser.add_argument(
         "--prp", help="The file name of the PRP without the .md extension eg: feature"
@@ -248,7 +248,20 @@ def main() -> None:
     if not args.prp_path and not args.prp:
         sys.exit("Must supply --prp or --prp-path")
 
-    prp_path = Path(args.prp_path) if args.prp_path else ROOT / f"PRPs/{args.prp}.md"
+    if args.prp_path:
+        prp_path = Path(args.prp_path)
+    else:
+        # Try user PRPs first, then examples
+        user_prp = ROOT / f"project-context/prps/{args.prp}.md"
+        example_prp = ROOT / f"project-context/example-prps/{args.prp}.md"
+        
+        if user_prp.exists():
+            prp_path = user_prp
+        elif example_prp.exists():
+            prp_path = example_prp
+        else:
+            sys.exit(f"PRP not found: {args.prp} (checked {user_prp} and {example_prp})")
+    
     if not prp_path.exists():
         sys.exit(f"PRP not found: {prp_path}")
 

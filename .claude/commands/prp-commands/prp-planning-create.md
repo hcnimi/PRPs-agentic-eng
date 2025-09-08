@@ -28,7 +28,7 @@ Transform rough ideas into comprehensive PRDs with rich visual documentation.
 
 ## PRD Generation
 
-Using /PRPs/templates/prp_planning_base.md:
+Using /project-context/prp-framework/templates/prp_planning_base.md:
 
 ### Visual Documentation Plan
 ```yaml
@@ -123,7 +123,7 @@ diagrams_needed:
 10. Appendices
 ```
 
-Save as: `PRPs/{feature-name}-prd.md`
+Save as: `project-context/prps/{feature-name}-prd.md`
 
 ## Quality Checklist
 - [ ] Problem clearly articulated

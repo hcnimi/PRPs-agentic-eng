@@ -26,7 +26,7 @@ Generate a comprehensive specification-driven PRP with clear transformation goal
 
 ## PRP Generation
 
-Using /PRPs/templates/prp_spec.md:
+Using /project-context/prp-framework/templates/prp_spec.md:
 
 ### State Documentation
 
@@ -105,7 +105,7 @@ task_name:
 
 ## Output
 
-Save as: `SPEC_PRP/PRPs/{spec-name}.md`
+Save as: `SPEC_PRP/project-context/prps/{spec-name}.md`
 
 ## Quality Checklist
 
