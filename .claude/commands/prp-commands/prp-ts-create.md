@@ -8,7 +8,7 @@ Create a comprehensive TypeScript PRP that enables **one-pass implementation suc
 
 **Critical Understanding**: The executing AI agent only receives:
 
-- Start by reading and understanding the prp concepts project-context/prps/README.md
+- Start by reading and understanding the prp concepts project-context/prp-framework/README.md
 - The PRP content you create
 - Its training data knowledge
 - Access to codebase files (but needs guidance on which ones)
@@ -32,7 +32,7 @@ Create a comprehensive TypeScript PRP that enables **one-pass implementation suc
    - Create clear todos and spawn with instructions subagents to do deep research for similar features/patterns online and include urls to documentation and examples
    - TypeScript documentation (include specific URLs with version compatibility)
    - React/Next.js documentation (include specific URLs for App Router, Server Components, etc.)
-   - For critical pieces of documentation add a .md file to project-context/prps/ai_docs and reference it in the PRP with clear reasoning and instructions
+   - For critical pieces of documentation add a .md file to project-context/ai-docs and reference it in the PRP with clear reasoning and instructions
    - Implementation examples (GitHub/StackOverflow/blogs) specific to TypeScript/React/Next.js
    - Best practices and common pitfalls found during research (TypeScript compilation issues, React hydration, Next.js gotchas)
    - Use the batch tools to spawn subagents to search for similar features/patterns online and include urls to documentation and examples
@@ -80,7 +80,7 @@ After research completion, create comprehensive PRP writing plan using TodoWrite
 
 ## Output
 
-Save as: `project-context/prps/{feature-name}.md`
+Save as: `project-context/PRPs/{feature-name}.md`
 
 ## TypeScript PRP Quality Gates
 

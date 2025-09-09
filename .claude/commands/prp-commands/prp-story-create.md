@@ -54,7 +54,7 @@ Get a deep understanding about the story/task before proceeding so that you can 
 
 - Catalog external libraries used if relevant to the story/task (check package.json, pyproject.toml, go.mod, etc.)
 - Understand how libraries are integrated
-- Find relevant documentation in project-context/prp-framework/ai_docs/ if shared, ai_docs directory is used by the user to paste in relevant additional context that may be relevant to our story/task
+- Find relevant documentation in project-context/ai-docs/ if shared, ai-docs directory is used by the user to paste in relevant additional context that may be relevant to our story/task
 
 **4. Testing Patterns**
 
@@ -133,7 +133,7 @@ For each task, design validation that:
 
 ## Output
 
-Save as: `project-context/prps/story_{kebab-case-summary}.md`
+Save as: `project-context/PRPs/story_{kebab-case-summary}.md`
 
 ## Success Metrics
 

@@ -8,7 +8,7 @@ Create a comprehensive PRP that enables **one-pass implementation success** thro
 
 **Critical Understanding**: The executing AI agent only receives:
 
-- Start by reading and understanding the prp concepts project-context/prps/README.md
+- Start by reading and understanding the prp concepts project-context/prp-framework/README.md
 - The PRP content you create
 - Its training data knowledge
 - Access to codebase files (but needs guidance on which ones)
@@ -29,7 +29,7 @@ Create a comprehensive PRP that enables **one-pass implementation success** thro
 2. **External Research at scale**
    - Create clear todos and spawn with instructions subagents to do deep research for similar features/patterns online and include urls to documentation and examples
    - Library documentation (include specific URLs)
-   - For critical pieces of documentation add a .md file to project-context/prps/ai_docs and reference it in the PRP with clear reasoning and instructions
+   - For critical pieces of documentation add a .md file to project-context/ai-docs and reference it in the PRP with clear reasoning and instructions
    - Implementation examples (GitHub/StackOverflow/blogs)
    - Best practices and common pitfalls found during research
    - Use the batch tools to spawn subagents to search for similar features/patterns online and include urls to documentation and examples
@@ -76,7 +76,7 @@ After research completion, create comprehensive PRP writing plan using TodoWrite
 
 ## Output
 
-Save as: `project-context/prps/{feature-name}.md`
+Save as: `project-context/PRPs/{feature-name}.md`
 
 ## PRP Quality Gates
 
